@@ -1,0 +1,45 @@
+{
+  "_aviso": "Dados fictícios e campos ilustrativos. Confira os nomes reais no README da API da Quantum Commerce.",
+  "produtos": [
+    {
+      "sku": "QC-AUD-0201",
+      "nome": "Fone Bluetooth Quantum Pulse ANC",
+      "categoria": "audio",
+      "preco": 499.9,
+      "estoque": 34,
+      "garantia_meses": 12
+    },
+    {
+      "sku": "QC-AUD-0115",
+      "nome": "Fone com fio Quantum Basic",
+      "categoria": "audio",
+      "preco": 79.9,
+      "estoque": 0,
+      "garantia_meses": 3
+    },
+    {
+      "sku": "QC-MON-0503",
+      "nome": "Monitor Quantum View 27 QHD",
+      "categoria": "monitores",
+      "preco": 2899.0,
+      "estoque": 8,
+      "garantia_meses": 12
+    },
+    {
+      "sku": "QC-ACC-0107",
+      "nome": "Carregador USB-C Quantum 65W",
+      "categoria": "acessorios",
+      "preco": 94.9,
+      "estoque": 120,
+      "garantia_meses": 6
+    },
+    {
+      "sku": "QC-NBK-0901",
+      "nome": "Notebook Quantum Air 14",
+      "categoria": "notebooks",
+      "preco": 5499.0,
+      "estoque": 5,
+      "garantia_meses": 12
+    }
+  ]
+}

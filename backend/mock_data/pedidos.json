@@ -1,0 +1,60 @@
+{
+  "_aviso": "Dados fictícios e campos ilustrativos. Confira os nomes reais no README da API da Quantum Commerce. Q-2026-99999 simula erro de API no modo mock.",
+  "pedidos": [
+    {
+      "numero": "Q-2026-11250",
+      "status": "entregue",
+      "data_compra": "2026-11-10",
+      "data_entrega": "2026-11-14",
+      "transportadora": "TransLog Express",
+      "codigo_rastreio": "TLX-0048213-BR",
+      "valor_total": 499.9,
+      "forma_pagamento": "cartao_credito",
+      "itens": [
+        {
+          "sku": "QC-AUD-0201",
+          "nome": "Fone Bluetooth Quantum Pulse ANC",
+          "quantidade": 1,
+          "preco_unitario": 499.9
+        }
+      ]
+    },
+    {
+      "numero": "Q-2026-11251",
+      "status": "em_transporte",
+      "data_compra": "2026-11-22",
+      "data_entrega": null,
+      "previsao_entrega": "2026-11-30",
+      "transportadora": "TransLog Express",
+      "codigo_rastreio": "TLX-0049977-BR",
+      "valor_total": 2899.0,
+      "forma_pagamento": "pix",
+      "itens": [
+        {
+          "sku": "QC-MON-0503",
+          "nome": "Monitor Quantum View 27 QHD",
+          "quantidade": 1,
+          "preco_unitario": 2899.0
+        }
+      ]
+    },
+    {
+      "numero": "Q-2026-11252",
+      "status": "aguardando_pagamento",
+      "data_compra": "2026-11-26",
+      "data_entrega": null,
+      "transportadora": null,
+      "codigo_rastreio": null,
+      "valor_total": 189.8,
+      "forma_pagamento": "boleto",
+      "itens": [
+        {
+          "sku": "QC-ACC-0107",
+          "nome": "Carregador USB-C Quantum 65W",
+          "quantidade": 2,
+          "preco_unitario": 94.9
+        }
+      ]
+    }
+  ]
+}
