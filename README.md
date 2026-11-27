@@ -29,7 +29,7 @@ que são exercício estão marcadas com `TODO` e lançam `NotImplementedError`.
 9. [Orquestração do agente](#9-orquestração-do-agente-lab-2--parte-2)
 10. [Mapa de TODOs](#10-mapa-de-todos)
 11. [Scripts e testes](#11-scripts-e-testes)
-12. [Contrato da API](#12-contrato-da-api)
+12. [Contrato da API do agente](#12-contrato-da-api-do-agente)
 13. [O front](#13-o-front)
 14. [Solução de problemas](#14-solução-de-problemas)
 15. [Integrantes do grupo](#15-integrantes-do-grupo)
@@ -96,7 +96,7 @@ Se qualquer etapa lançar uma exceção, `main.py` captura o erro, registra no l
 │   ├── perguntas_teste.json   # perguntas para avaliar a busca       a preencher
 │   ├── avaliar_busca.py       # Hit@3, MRR e scores                  completo
 │   ├── rodar_teste.py         # gera results/teste_v1.jsonl          completo
-│   ├── mock_data/             # pedidos e produtos fictícios
+│   ├── mock_data/             # cópias de respostas reais da API (pedidos, envios, produtos)
 │   ├── results/               # saída do rodar_teste.py
 │   └── tests/test_contrato.py # pytest do contrato                   completo
 └── dataset/                   # copie para cá os quantum_*.md da Aula 01
@@ -162,6 +162,7 @@ Se aparecer *"Não foi possível falar com o backend em ..."*, veja a
 
 Cada parte tem o seu `.env`, criado a partir do `.env.example`. **O `.env` nunca é versionado**: ele
 já está no `.gitignore`. O que vai para o Git é só o `.env.example`, sem nenhuma chave.
+A API da Quantum é pública; a única chave secreta do projeto é a do LLM.
 
 ### backend/.env
 
@@ -169,8 +170,8 @@ já está no `.gitignore`. O que vai para o Git é só o `.env.example`, sem nen
 |---|---|---|
 | `FRONT_URL` | `http://localhost:5173` | Origem liberada no CORS. Separe várias com vírgula. |
 | `QUANTUM_API_MODE` | `mock` | `mock` lê `mock_data/`; `real` chama a API da Quantum. |
-| `QUANTUM_API_URL` | vazio | URL base da API da Quantum (informada em aula). |
-| `QUANTUM_API_KEY` | vazio | Chave da API da Quantum do grupo. |
+| `QUANTUM_API_URL` | URL de produção + `/api/v1` | URL base da API da Quantum Commerce. |
+| `QUANTUM_LAB_GROUP` | `anonymous` | Nome do grupo, enviado no cabeçalho `X-Lab-Group` (a API não usa chave). |
 | `LLM_PROVIDER` | `mock` | `mock`, `openai`, `anthropic` ou `gemini`. |
 | `LLM_API_KEY` | vazio | Chave do provedor de LLM. |
 | `LLM_MODEL` | vazio | Nome do modelo, o mesmo usado na Aula 01. |
@@ -193,80 +194,195 @@ Alterou o `.env`? Reinicie o uvicorn: o `--reload` só observa arquivos `.py`.
 
 ## 5. Como conectar às APIs da Quantum Commerce (Lab 1 · Parte 3)
 
-O agente consulta pedidos e produtos pelas APIs da Quantum. O acesso é todo pelo
-`backend/quantum_client.py`, que tem dois modos.
+O agente consulta pedidos, envios e produtos na **Quantum Commerce API**, a mesma API usada nas
+outras disciplinas do MBA. Todo o acesso fica em `backend/quantum_client.py`.
 
-### 5.1 Comece pelo modo mock
+### 5.1 A API em uma página
 
-No modo `mock` (padrão), o cliente lê `mock_data/pedidos.json` e `mock_data/produtos.json`. Dá para
-desenvolver o agente inteiro sem rede e sem chave.
+| Item | Valor |
+|---|---|
+| **URL base** | `https://tool-automation-fiap-production.up.railway.app` |
+| **Prefixo** | `/api/v1` (já incluído no `QUANTUM_API_URL` do `.env.example`) |
+| **Documentação interativa** | [Swagger](https://tool-automation-fiap-production.up.railway.app/docs) · [ReDoc](https://tool-automation-fiap-production.up.railway.app/redoc) |
+| **Healthcheck** | `GET /health` |
+| **Autenticação** | **Nenhuma.** A API é pública, para uso em aula. Não existe chave. |
+| **Formato** | JSON UTF-8; erros vêm como `{"detail": "..."}` |
+| **Data de referência** | O dataset é congelado em **2026-09-13**. Prazos e janelas de devolução são calculados a partir dessa data, não de hoje. |
+
+**Cabeçalho `X-Lab-Group`.** Não é autenticação: ele identifica o grupo e é gravado em cada
+evento de auditoria da API. Mande sempre o nome do grupo (ex.: `grupo-03`), configurado em
+`QUANTUM_LAB_GROUP`. Sem ele, a API registra a chamada como `anonymous`.
+
+**Rotas que o agente usa**
+
+| Função em `quantum_client.py` | Rota | Uso no agente |
+|---|---|---|
+| `consultar_pedido(numero)` | `GET /api/v1/orders/{numero}` | Status, itens e valor do pedido |
+| `consultar_envio(numero)` | `GET /api/v1/orders/{numero}/shipment` | Transportadora, rastreio, previsão e histórico de entrega |
+| `buscar_produto(termo)` | `GET /api/v1/products/search?q={termo}` | Produtos cujo nome contém o termo |
+
+Exemplo de pedido (`GET /api/v1/orders/ORD-2026-10005`):
+
+```json
+{
+  "id": "ORD-2026-10005",
+  "customer_id": "CUS-1001",
+  "status": "delivered",
+  "created_at": "2026-08-20T10:05:00",
+  "total": 3315.77,
+  "currency": "BRL",
+  "items": [
+    { "sku": "QTM-AUD-01023", "name": "Quantum Buds Pro", "quantity": 1, "unit_price": 498.68 },
+    { "sku": "QTM-CHR-01042", "name": "Cadeira Quantum Ergo", "quantity": 1, "unit_price": 2817.09 }
+  ]
+}
+```
+
+Exemplo de envio (`GET /api/v1/orders/ORD-2026-10005/shipment`, eventos resumidos):
+
+```json
+{
+  "order_id": "ORD-2026-10005",
+  "shipment_id": "SHP-90010",
+  "carrier": "Quantum Logistics",
+  "status": "delivered",
+  "tracking_code": "QTM301118BR",
+  "estimated_delivery": "2026-09-01",
+  "last_update": "2026-09-01T14:40:00",
+  "events": [
+    { "timestamp": "2026-08-20T10:05:00Z", "location": "Centro de distribuição", "status": "order_placed", "description": "Pedido recebido e confirmado" },
+    { "timestamp": "2026-09-01T14:40:00Z", "location": "Residência do cliente", "status": "delivered", "description": "Pacote entregue ao cliente" }
+  ]
+}
+```
+
+**Valores de status.** A API responde em inglês; o agente responde em português. Inclua a tradução
+nas regras do prompt para o LLM não improvisar.
+
+| `status` do pedido ou envio | Significado |
+|---|---|
+| `pending` | Aguardando confirmação |
+| `confirmed` | Confirmado, ainda sem envio |
+| `shipped` | Enviado |
+| `in_transit` | Em trânsito |
+| `awaiting_pickup` | Aguardando retirada |
+| `delivered` | Entregue |
+| `delayed` | Atrasado |
+| `lost` | Extraviado |
+| `cancelled` | Cancelado |
+
+**Pedidos úteis para teste**
+
+| Pedido | Situação na API | Bom para testar |
+|---|---|---|
+| `ORD-2026-10005` | Entregue em 2026-09-01; contém o fone **Quantum Buds Pro** | "já chegou?" e "chegou com chiado, posso trocar?" (é o pedido das sugestões do front) |
+| `ORD-2026-10001` | Em trânsito, previsão 2026-09-14 | Pedido ainda não entregue |
+| `ORD-2026-10031` | Confirmado, **sem envio** | `consultar_envio` devolve `EnvioNaoEncontrado` |
+| `ORD-2026-99999` | Não existe | Na API real: `404 Order not found`. No mock: simula falha da API |
+
+Os números vão de `ORD-2026-10001` a `ORD-2026-10111`, com lacunas. A regex `PEDIDO` do
+`router.py` já reconhece o formato `ORD-AAAA-NNNNN`.
+
+**Códigos de resposta**
+
+| Código | Quando | O que o cliente deve fazer |
+|---|---|---|
+| `200` | Sucesso | Devolver `resp.json()` |
+| `404` + `"Order not found"` | Pedido não existe | `PedidoNaoEncontrado` |
+| `404` + `"Shipment not found"` | Pedido sem envio (pendente ou confirmado) | `EnvioNaoEncontrado` |
+| `5xx`, timeout, sem rede | Falha da API | `httpx.HTTPError` (via `raise_for_status()` ou exceção do httpx) |
+
+Teste a API direto no terminal, antes de escrever código:
+
+```bash
+BASE=https://tool-automation-fiap-production.up.railway.app
+curl -s "$BASE/health"
+curl -s -H "X-Lab-Group: grupo-03" "$BASE/api/v1/orders/ORD-2026-10005"
+curl -s -H "X-Lab-Group: grupo-03" "$BASE/api/v1/orders/ORD-2026-10005/shipment"
+curl -s -H "X-Lab-Group: grupo-03" "$BASE/api/v1/products/search?q=buds"
+```
+
+> **O agente só lê.** A API também tem rotas que criam devoluções, reembolsos e aprovações
+> (`POST /returns`, `/refunds`, `/approvals`). O agente v1 **não** chama nenhuma delas: pedidos
+> como "aprove meu reembolso" viram `recusa` ou `needs_human`, nunca uma chamada à API.
+
+### 5.2 Comece pelo modo mock
+
+No modo `mock` (padrão), o cliente lê `mock_data/pedidos.json`, `envios.json` e `produtos.json`.
+Esses arquivos são **cópias de respostas reais da API**, com os mesmos campos. Dá para desenvolver o
+agente inteiro sem rede, e o que funciona no mock funciona igual no modo real.
 
 ```bash
 cd backend
-python quantum_client.py pedido Q-2026-11250     # pedido entregue
-python quantum_client.py pedido Q-2026-11251     # pedido em transporte
-python quantum_client.py pedido Q-2026-99999     # simula falha da API (httpx.HTTPError)
-python quantum_client.py pedido Q-2026-00000     # PedidoNaoEncontrado
-python quantum_client.py produto fone
+python quantum_client.py pedido ORD-2026-10005     # entregue
+python quantum_client.py envio  ORD-2026-10005     # rastreio com histórico
+python quantum_client.py pedido ORD-2026-10001     # em trânsito
+python quantum_client.py envio  ORD-2026-10031     # EnvioNaoEncontrado
+python quantum_client.py pedido ORD-2026-10002     # PedidoNaoEncontrado (não está no mock)
+python quantum_client.py pedido ORD-2026-99999     # simula falha da API (httpx.HTTPError)
+python quantum_client.py produto buds
 ```
 
-> Os campos dos JSONs de mock (`status`, `data_entrega`, `itens`...) são **ilustrativos**. Os nomes
-> reais estão no README da API. Ajuste o agente e o prompt ao que a API real devolve.
+### 5.3 Configure o acesso real
 
-### 5.2 Configure o acesso real
-
-1. Pegue com o professor a **URL base** da API e a **chave do grupo**.
-2. Leia o **README da API**: ele traz as rotas de pedidos e produtos, o **nome do cabeçalho de
-   autenticação** e o formato das respostas.
-3. Preencha o `backend/.env`:
+1. Combine com o professor o **nome do grupo** para o `X-Lab-Group` (ex.: `grupo-03`).
+2. Preencha o `backend/.env`:
 
    ```env
    QUANTUM_API_MODE=real
-   QUANTUM_API_URL=https://...        # URL informada em aula, sem barra no fim
-   QUANTUM_API_KEY=...                # chave do grupo
+   QUANTUM_API_URL=https://tool-automation-fiap-production.up.railway.app/api/v1
+   QUANTUM_LAB_GROUP=grupo-03
    ```
 
-4. Reinicie o uvicorn.
+3. Reinicie o uvicorn.
 
-### 5.3 Implemente o modo real
+### 5.4 Implemente o modo real
 
-Em `quantum_client.py`, complete `_consultar_pedido_real(numero)` e `_buscar_produto_real(termo)`.
-As funções públicas `consultar_pedido()` e `buscar_produto()` já escolhem entre mock e real; não
-mude a assinatura delas.
-
-Requisitos:
+Em `quantum_client.py`, complete `_consultar_pedido_real`, `_consultar_envio_real` e
+`_buscar_produto_real`. As funções públicas já escolhem entre mock e real; não mude a assinatura
+delas.
 
 | Requisito | Por quê |
 |---|---|
 | Usar `httpx` com `timeout=TIMEOUT_S` (5 s) | Uma API lenta não pode travar o chat. |
-| Mandar a chave no cabeçalho indicado no README da API, lida de `config.QUANTUM_API_KEY` | A chave nunca fica no código. |
-| HTTP 404 → `raise PedidoNaoEncontrado(...)` | O agente responde "não encontrei esse pedido" em vez de cair em erro genérico. |
+| Mandar `headers=_cabecalhos()` (o `X-Lab-Group`) | Identifica o grupo na auditoria da API. |
+| URL montada a partir de `config.QUANTUM_API_URL` | Trocar de ambiente é só mudar o `.env`. |
+| 404 → `PedidoNaoEncontrado` ou `EnvioNaoEncontrado`, conforme o `detail` | O agente responde "não encontrei" em vez de cair em erro genérico. |
 | Outros erros → `resp.raise_for_status()` | Vira `httpx.HTTPError`, tratado no agente. |
-| Devolver o JSON da API (`dict` ou `list[dict]`) | O agente passa esses dados para o prompt. |
+| Devolver `resp.json()` sem alterar | Os campos ficam iguais aos do mock. |
 
 Teste no terminal, sem subir o backend:
 
 ```bash
-python quantum_client.py pedido Q-2026-11250
+python quantum_client.py pedido ORD-2026-10005
+python quantum_client.py envio ORD-2026-10031
 ```
 
-A primeira linha mostra `[modo real]`. Se aparecer `401` ou `403`, confira a chave e o nome do
-cabeçalho.
+A primeira linha mostra `[modo real]`. A saída deve ser igual à do modo mock.
 
-### 5.4 Ligue a rota de pedido no agente
+### 5.5 Ligue a rota de pedido no agente
 
 Em `agent.py`, a **Etapa 3 · CONSULTAR** (`TODO [Lab 1 · Parte 3]`):
 
 1. Extraia o número com `router.PEDIDO.search(req.message)`.
-2. Chame `quantum_client.consultar_pedido(numero)`.
-3. Trate os erros:
+2. Chame `quantum_client.consultar_pedido(numero)` e, para perguntas de entrega,
+   `quantum_client.consultar_envio(numero)`.
+3. Passe os dois JSONs para o bloco `<dados_pedido>` do prompt.
+4. Trate os erros:
 
 | Situação | Resposta esperada |
 |---|---|
 | Pedido encontrado | Os dados vão para `<dados_pedido>` no prompt. |
 | `PedidoNaoEncontrado` | Avise que o número não foi encontrado e peça para o cliente conferir. |
+| `EnvioNaoEncontrado` | Informe o status do pedido e que ele ainda não foi enviado. |
 | `httpx.HTTPError` (API fora, timeout) | `needs_human = true`. Nunca invente o status. |
-| Mensagem sem número de pedido | Peça o número no formato `Q-AAAA-NNNNN`. |
+| Mensagem sem número de pedido | Peça o número no formato `ORD-AAAA-NNNNN`. |
+
+**Desafio opcional.** Para perguntas como "posso trocar?", a API tem a rota
+`POST /api/v1/returns/check-eligibility` com `{"order_id": ..., "sku": ...}`, que responde se o item
+está dentro da janela de devolução (ex.: `ORD-2026-10005` + `QTM-AUD-01023` → elegível, 12 dias desde
+a entrega, janela de 30). Ela só consulta, não cria nada. Se usar, a resposta do agente passa a
+vir de um dado da API, e não só da política.
 
 ---
 
@@ -359,7 +475,7 @@ saida = llm_client.gerar(prompt)
 | Marcador | O que entra | Quando está vazio |
 |---|---|---|
 | `{documentos}` | Uma tag `<doc id="..." secao="..." score="...">texto</doc>` por trecho com score acima do limiar | Intenção `pedido` ou nenhum trecho passou do limiar |
-| `{dados_pedido}` | JSON do pedido devolvido por `consultar_pedido()` | Intenção `politica` |
+| `{dados_pedido}` | JSON do pedido e do envio, de `consultar_pedido()` e `consultar_envio()` | Intenção `politica` |
 | `{pergunta}` | A mensagem do cliente, sem alteração | Nunca |
 
 ### 7.2 Atenção às chaves `{ }`
@@ -511,7 +627,7 @@ grep -rn "TODO \[" backend --exclude-dir=.venv
 
 | Etapa | Arquivo | O que fazer |
 |---|---|---|
-| **Lab 1 · Parte 3** | `quantum_client.py` | `_consultar_pedido_real` e `_buscar_produto_real` |
+| **Lab 1 · Parte 3** | `quantum_client.py` | `_consultar_pedido_real`, `_consultar_envio_real` e `_buscar_produto_real` |
 | | `agent.py` | Etapa 3 · CONSULTAR (rota de pedido) |
 | **Lab 2 · Parte 1** | `kb.py` | `trechos`, `indexar` e `buscar` |
 | | `perguntas_teste.json` | 9 perguntas a preencher; medir o Hit@3 |
@@ -531,6 +647,7 @@ Todos rodam dentro de `backend/`, com o `.venv` ativado.
 | `uvicorn main:app --reload --port 8000` | Sobe a API |
 | `pytest` | Testa o contrato: `/health`, campos e tipos de `/api/chat`, validação e fallback para `needs_human` |
 | `python quantum_client.py pedido <numero>` | Consulta um pedido (mock ou real) |
+| `python quantum_client.py envio <numero>` | Consulta o rastreio de um pedido |
 | `python quantum_client.py produto <termo>` | Busca produtos |
 | `python kb.py indexar` | Gera o índice da base |
 | `python kb.py buscar "<pergunta>"` | Mostra o top-k com score |
@@ -541,7 +658,9 @@ Rodem o `pytest` antes de cada entrega: se ele quebrar, o front também quebra.
 
 ---
 
-## 12. Contrato da API
+## 12. Contrato da API do agente
+
+Contrato entre o front e o backend (não confunda com a API da Quantum Commerce, da seção 5).
 
 `POST /api/chat`
 
@@ -597,7 +716,9 @@ Para usar o logo oficial no cabeçalho, coloque o arquivo em `frontend/public/fi
 | `ModuleNotFoundError: sentence_transformers` | Dependências do Lab 2 não instaladas | `pip install -r requirements-lab2.txt` |
 | `FileNotFoundError` em `kb_index/` | Índice ainda não gerado | `python kb.py indexar` |
 | Aba do navegador com título ou ícone de outro projeto | Cache do navegador para `localhost:5173` | Recarregue com Ctrl+Shift+R (Cmd+Shift+R no Mac). |
-| `401` na API da Quantum ou do LLM | Chave errada ou cabeçalho errado | Confira o `.env` e o README da API. |
+| `401` no LLM | Chave errada | Confira `LLM_API_KEY` no `.env` (sem aspas nem espaços). |
+| `404 Order not found` na API da Quantum | Número inexistente ou no formato errado | Os pedidos são `ORD-2026-10001` a `ORD-2026-10111`, com lacunas. Teste com `ORD-2026-10005`. |
+| `404` em todas as rotas da API da Quantum | `QUANTUM_API_URL` sem o `/api/v1` | Use `https://tool-automation-fiap-production.up.railway.app/api/v1`. |
 
 ---
 

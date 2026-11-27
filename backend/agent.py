@@ -4,7 +4,7 @@ Fluxo completo (o que vocês vão construir):
 
     1. rotear    -> router.rotear(mensagem) decide: pedido, politica, ambos, recusa ou outros
     2. buscar    -> kb.buscar(pergunta) traz os trechos das políticas com score
-    3. consultar -> quantum_client.consultar_pedido(numero) traz os dados reais do pedido
+    3. consultar -> quantum_client.consultar_pedido(numero) e consultar_envio(numero) trazem os dados reais
     4. gerar     -> monta o prompt de prompts/agente_v1.md e chama llm_client.gerar(prompt)
     5. validar   -> confere o JSON do LLM contra o ChatResponse antes de devolver ao front
 
@@ -62,8 +62,8 @@ def responder(req: ChatRequest) -> ChatResponse:
     # e descarte os que tiverem score < LIMIAR. Sem trechos: devolva CONFIRMAR com needs_human=True.
 
     # TODO [Lab 1 · Parte 3] Etapa 3 · CONSULTAR (rota de pedido)
-    # Dica: para "pedido" ou "ambos", extraia o número com router.PEDIDO.search(req.message)
-    # e chame quantum_client.consultar_pedido(numero). Trate httpx.HTTPError e PedidoNaoEncontrado.
+    # Dica: para "pedido" ou "ambos", extraia o número com router.PEDIDO.search(req.message) e chame
+    # quantum_client.consultar_pedido(numero) e consultar_envio(numero). Trate httpx.HTTPError e LookupError.
 
     # TODO [Lab 2 · Parte 2] Etapa 4 · GERAR
     # Dica: PROMPT_PATH.read_text(encoding="utf-8").format(documentos=como_xml(trechos),

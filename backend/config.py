@@ -20,9 +20,11 @@ def _ler(nome: str, padrao: str = "") -> str:
 FRONT_URL = _ler("FRONT_URL", "http://localhost:5173")
 FRONT_ORIGENS = [origem.strip() for origem in FRONT_URL.split(",") if origem.strip()]
 
-# APIs da Quantum Commerce
-QUANTUM_API_URL = _ler("QUANTUM_API_URL").rstrip("/")
-QUANTUM_API_KEY = _ler("QUANTUM_API_KEY")
+# APIs da Quantum Commerce (sem autenticação; o X-Lab-Group identifica o grupo)
+QUANTUM_API_URL = _ler(
+    "QUANTUM_API_URL", "https://tool-automation-fiap-production.up.railway.app/api/v1"
+).rstrip("/")
+QUANTUM_LAB_GROUP = _ler("QUANTUM_LAB_GROUP", "anonymous")
 QUANTUM_API_MODE = _ler("QUANTUM_API_MODE", "mock").lower()  # mock | real
 
 # LLM
