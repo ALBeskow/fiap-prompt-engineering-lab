@@ -1,5 +1,8 @@
 """Base de conhecimento das políticas da Quantum Commerce (Lab 2 · Parte 1).
 
+Os documentos vêm da Quantum Commerce API (/api/v1/kb). Baixe para dataset/ com:
+    python baixar_kb.py
+
 Pipeline:
     trechos(pasta)  -> lê cada quantum_*.md e divide por "## seção"
     indexar()       -> gera os embeddings dos trechos e grava kb_index/vetores.npy e kb_index/meta.json
@@ -42,8 +45,8 @@ def trechos(pasta: Path | str = config.DATASET_DIR) -> list[dict]:
         }
     """
     # TODO [Lab 2 · Parte 1] Percorra sorted(Path(pasta).glob("quantum_*.md")) e quebre o texto
-    # nas linhas que começam com "## ". Leia versão e vigência do cabeçalho de cada arquivo.
-    # Descarte seções vazias; trechos muito longos atrapalham a busca.
+    # nas linhas que começam com "## ". Versão e vigência estão no cabeçalho ("- Versão: 3.2").
+    # Confira o resultado com GET /api/v1/kb/chunks: devem sair 42 trechos com os mesmos doc e secao.
     raise NotImplementedError("Lab 2 · Parte 1: implemente trechos(pasta) em kb.py")
 
 

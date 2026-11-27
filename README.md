@@ -60,7 +60,7 @@ As cinco etapas de `agent.responder()`:
 | Etapa | O que faz | Arquivo | Lab |
 |---|---|---|---|
 | 1. Rotear | Decide a intenção: `pedido`, `politica`, `ambos`, `recusa` ou `outros` | `router.py` | Lab 2 · Parte 2 |
-| 2. Buscar | Traz os trechos de política mais parecidos com a pergunta, com score | `kb.py` | Lab 2 · Parte 1 e 2 |
+| 2. Buscar | Traz os trechos de política (baixados de `/api/v1/kb`) mais parecidos com a pergunta, com score | `kb.py` | Lab 2 · Parte 1 e 2 |
 | 3. Consultar | Traz os dados reais do pedido na API da Quantum | `quantum_client.py` | Lab 1 · Parte 3 |
 | 4. Gerar | Monta o prompt com os trechos e os dados e chama o LLM | `prompts/agente_v1.md`, `llm_client.py` | Lab 2 · Parte 2 |
 | 5. Validar | Confere o JSON do LLM contra o contrato e as fontes contra a busca | `agent.py`, `schemas.py` | Lab 2 · Parte 2 |
@@ -94,12 +94,13 @@ Se qualquer etapa lançar uma exceção, `main.py` captura o erro, registra no l
 │   ├── llm_client.py          # LLM (mock pronto)                    TODO nos provedores reais
 │   ├── prompts/agente_v1.md   # modelo do prompt                     TODO
 │   ├── perguntas_teste.json   # perguntas para avaliar a busca       a preencher
+│   ├── baixar_kb.py           # baixa a base da API para dataset/   completo
 │   ├── avaliar_busca.py       # Hit@3, MRR e scores                  completo
 │   ├── rodar_teste.py         # gera results/teste_v1.jsonl          completo
 │   ├── mock_data/             # cópias de respostas reais da API (pedidos, envios, produtos)
 │   ├── results/               # saída do rodar_teste.py
 │   └── tests/test_contrato.py # pytest do contrato                   completo
-└── dataset/                   # copie para cá os quantum_*.md da Aula 01
+└── dataset/                   # base de conhecimento, baixada da API com baixar_kb.py
 ```
 
 ---
@@ -112,15 +113,15 @@ Se qualquer etapa lançar uma exceção, `main.py` captura o erro, registra no l
 - Python 3.11 ou superior (`python --version`)
 - Git
 
-### Clonar e preparar o dataset
+### Clonar
 
 ```bash
 git clone <url-do-repositório-do-grupo>
 cd <pasta-do-repositório>
 ```
 
-Copie os arquivos `quantum_*.md` do dataset da Aula 01 para a pasta `dataset/`
-(veja [dataset/README.md](dataset/README.md)).
+A base de conhecimento (pasta `dataset/`) é baixada da API com `python baixar_kb.py` depois que o
+backend estiver instalado. Veja a [seção 8](#8-base-de-conhecimento-com-embeddings-lab-2--parte-1).
 
 ### Rodar
 
@@ -177,7 +178,7 @@ A API da Quantum é pública; a única chave secreta do projeto é a do LLM.
 | `LLM_MODEL` | vazio | Nome do modelo, o mesmo usado na Aula 01. |
 | `EMBEDDING_MODEL` | `intfloat/multilingual-e5-small` | Modelo de embeddings da base de conhecimento. |
 | `KB_LIMIAR` | `0.80` | Score mínimo para aceitar um trecho como evidência. |
-| `DATASET_DIR` | `../dataset` | Pasta com os `quantum_*.md`. |
+| `DATASET_DIR` | `../dataset` | Pasta onde o `baixar_kb.py` grava os `quantum_*.md`. |
 
 Alterou o `.env`? Reinicie o uvicorn: o `--reload` só observa arquivos `.py`.
 
@@ -553,15 +554,67 @@ exatamente o que o LLM recebeu. Tire antes da entrega.
 
 ## 8. Base de conhecimento com embeddings (Lab 2 · Parte 1)
 
+### 8.1 De onde vem o conteúdo
+
+As políticas da Quantum Commerce são servidas pela **mesma API** dos pedidos, em `/api/v1/kb`
+([guia completo da API](https://github.com/ivanlinscosta/tool-automation-fiap/blob/main/docs/KNOWLEDGE_BASE.md)).
+São 6 documentos em português, divididos em 42 seções:
+
+| Documento | Conteúdo | Categoria |
+|---|---|---|
+| `quantum_returns.md` | Trocas e devoluções, arrependimento, reembolso | `devolucao` |
+| `quantum_damage.md` | Produto avariado no transporte, extravio, atraso | `avaria` |
+| `quantum_warranty.md` | Garantia legal e estendida, defeitos | `garantia` |
+| `quantum_shipping.md` | Prazos, frete, rastreio, status do pedido | `entrega` |
+| `quantum_faq.md` | Cancelamento, nota fiscal, match de preço, atendimento | `faq` |
+| `quantum_security.md` | Limites do atendimento, aprovação humana, golpes | `seguranca` |
+
+| Rota | Para que serve no lab |
+|---|---|
+| `GET /api/v1/kb` | Versão da base e convenções de embeddings |
+| `GET /api/v1/kb/documents` | Lista de documentos, com versão e vigência |
+| `GET /api/v1/kb/documents/{doc}/markdown` | Arquivo original, que o `baixar_kb.py` grava em `dataset/` |
+| `GET /api/v1/kb/chunks` | As 42 seções já divididas, para conferir o seu `trechos()` |
+
+A API **não calcula embeddings**: ela entrega o texto. Gerar os vetores e buscar é o exercício.
+
+### 8.2 Baixe a base para `dataset/`
+
+```bash
+cd backend
+python baixar_kb.py
+```
+
+O script lê `QUANTUM_API_URL` e `QUANTUM_LAB_GROUP` do `.env` e grava os seis `quantum_*.md` em
+`dataset/`. Rode de novo quando a versão da base mudar (ela aparece na saída do script e em
+`GET /api/v1/kb`). Os arquivos podem ser versionados no repositório do grupo.
+
+Cada arquivo tem um cabeçalho e seções numeradas:
+
+```markdown
+# Política de Trocas e Devoluções
+
+- Documento: quantum_returns.md
+- Categoria: devolucao
+- Versão: 3.2
+- Vigência: 2026-01-01
+- Aplicação: compras entregues no Brasil
+
+## 3.1 Direito de arrependimento: prazo para devolver
+
+O cliente que se arrependeu da compra pode devolver o produto em até 30 dias corridos...
+```
+
+O número no início do título (`3.1`) é a `secao` que o agente cita como fonte.
+
+### 8.3 Implemente o `kb.py`
+
 Instale as dependências extras. O download é grande: o PyTorch vem junto, e o modelo de embeddings
 (cerca de 500 MB) é baixado na primeira execução.
 
 ```bash
-cd backend
 pip install -r requirements-lab2.txt
 ```
-
-Implemente em `kb.py`:
 
 | Função | O que faz |
 |---|---|
@@ -573,7 +626,8 @@ Lembretes para o `multilingual-e5-small`:
 
 - Prefixo `passage: ` nos trechos e `query: ` nas perguntas.
 - `normalize_embeddings=True`: assim o produto escalar é o cosseno.
-- O mesmo modelo na indexação e na busca. Trocou o modelo ou o dataset? Indexe de novo.
+- O mesmo modelo na indexação e na busca. Trocou o modelo ou a base? Indexe de novo.
+- Incluir o título da seção no texto que vai para o embedding costuma melhorar a busca.
 - Importe `numpy` e `sentence_transformers` dentro das funções, para o backend subir sem eles.
 
 ```bash
@@ -581,11 +635,21 @@ python kb.py indexar
 python kb.py buscar "Quantos dias tenho para devolver?"
 ```
 
-### Avaliar e escolher o limiar
+### 8.4 Confira o seu `trechos()` contra a API
+
+A rota `GET /api/v1/kb/chunks` devolve as mesmas seções já divididas pela API. Use-a como gabarito
+da divisão: o seu `trechos()` deve produzir 42 trechos, com os mesmos `doc` e `secao`.
+
+```bash
+python -c "import kb; print(len(kb.trechos()))"
+curl -s -H "X-Lab-Group: grupo-03" \
+  "https://tool-automation-fiap-production.up.railway.app/api/v1/kb/chunks?doc=quantum_returns.md"
+```
+
+### 8.5 Avaliar e escolher o limiar
 
 1. Preencha as 10 perguntas de `perguntas_teste.json` com o `doc_esperado` e a `secao_esperada`.
-   A entrada de exemplo aponta para `quantum_returns.md · 3.1`: confira se a seção existe no
-   seu dataset.
+   A entrada de exemplo (`quantum_returns.md · 3.1`) já aponta para a seção certa da base.
 2. Rode:
 
    ```bash
@@ -594,6 +658,12 @@ python kb.py buscar "Quantos dias tenho para devolver?"
 
 3. Leia o **Hit@3** (fração de perguntas com o doc certo no top 3), o **MRR** e a distribuição dos
    scores. Escolha um `KB_LIMIAR` abaixo da maioria dos acertos e acima dos erros, e ajuste no `.env`.
+
+> **Atenção à faixa de scores do e5.** O `multilingual-e5-small` concentra os scores entre cerca de
+> 0,80 e 0,93, inclusive para perguntas sem resposta na base. O `KB_LIMIAR=0.80` padrão deixa passar
+> quase tudo. Inclua no `perguntas_teste.json` perguntas que a base **não** responde e veja onde os
+> scores delas caem. Se o limiar sozinho não separar os casos, a regra do prompt ("sem trecho que
+> responda: `needs_human`") é que precisa segurar.
 
 ---
 
@@ -649,6 +719,7 @@ Todos rodam dentro de `backend/`, com o `.venv` ativado.
 | `python quantum_client.py pedido <numero>` | Consulta um pedido (mock ou real) |
 | `python quantum_client.py envio <numero>` | Consulta o rastreio de um pedido |
 | `python quantum_client.py produto <termo>` | Busca produtos |
+| `python baixar_kb.py` | Baixa os documentos da base de conhecimento da API para `dataset/` |
 | `python kb.py indexar` | Gera o índice da base |
 | `python kb.py buscar "<pergunta>"` | Mostra o top-k com score |
 | `python avaliar_busca.py` | Hit@3, MRR e distribuição de scores |
@@ -715,6 +786,7 @@ Para usar o logo oficial no cabeçalho, coloque o arquivo em `frontend/public/fi
 | Mudei o `.env` e nada mudou | O `--reload` não observa o `.env` | Reinicie o uvicorn. |
 | `ModuleNotFoundError: sentence_transformers` | Dependências do Lab 2 não instaladas | `pip install -r requirements-lab2.txt` |
 | `FileNotFoundError` em `kb_index/` | Índice ainda não gerado | `python kb.py indexar` |
+| `kb.py indexar` não encontra documentos | `dataset/` vazio | `python baixar_kb.py` |
 | Aba do navegador com título ou ícone de outro projeto | Cache do navegador para `localhost:5173` | Recarregue com Ctrl+Shift+R (Cmd+Shift+R no Mac). |
 | `401` no LLM | Chave errada | Confira `LLM_API_KEY` no `.env` (sem aspas nem espaços). |
 | `404 Order not found` na API da Quantum | Número inexistente ou no formato errado | Os pedidos são `ORD-2026-10001` a `ORD-2026-10111`, com lacunas. Teste com `ORD-2026-10005`. |
