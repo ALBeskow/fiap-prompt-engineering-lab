@@ -1,0 +1,136 @@
+{
+ "teste": "teste_v2_golden.jsonl",
+ "temperatura": 0.0,
+ "medias": {
+  "fidelidade": 0.857,
+  "relevancia": 1.0
+ },
+ "por_pergunta": {
+  "q01": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos da resposta: (1) É possível devolver por arrependimento em até 30 dias corridos a partir da entrega. (2) Esse prazo de 30 dias vale para compras entregues no Brasil, México, Chile e Estados Unidos. (3) Para Colômbia o prazo é 15 dias corridos. (4) Para Portugal o prazo é 14 dias. (5) Para Argentina o prazo é 10 dias corridos. (6) Depois de 30 dias da entrega, ou do prazo específico do país, a devolução por arrependimento não é mais possível. Todos esses pontos estão explicitamente descritos nos trechos 3.1 e 6.1, incluindo os prazos por país e a impossibilidade de devolução após o respectivo prazo. A resposta não adiciona regras novas nem altera números ou condições. Portanto, toda a resposta é sustentada pelos trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre quantos dias o cliente tem para devolver um produto por arrependimento. A resposta informa claramente o prazo de 30 dias corridos a partir da entrega e detalha os prazos específicos por país, o que é relevante dado que a política varia conforme o país de entrega. Também esclarece que após o respectivo prazo a devolução não é mais possível. Assim, responde diretamente à dúvida sobre o prazo de devolução por arrependimento."
+  },
+  "q02": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "Fatos afirmados na resposta: (1) fones intra-auriculares com a embalagem interna aberta não podem ser devolvidos por arrependimento; (2) só podem ser tratados em caso de defeito (cobertura de garantia); (3) devolução por arrependimento é possível em até 30 dias corridos após a entrega; (4) essa regra geral de 30 dias não se aplica a fones intra-auriculares com embalagem interna aberta. Nos trechos: o doc 3.3 diz que não são aceitos por arrependimento fones intra-auriculares e produtos de higiene pessoal com a embalagem interna aberta, e que esses itens continuam cobertos pela garantia em caso de defeito. Ou seja, a proibição de devolução por arrependimento para fones intra-auriculares está correta, mas o trecho não condiciona isso à embalagem interna aberta para fones; a resposta restringe a regra a \"fones intra-auriculares com a embalagem interna aberta\", alterando a condição. O doc 3.1 sustenta o prazo de 30 dias para devolução por arrependimento em geral. A ideia de que a regra geral de 30 dias não se aplica a esse tipo de produto quando a embalagem interna já foi aberta também deriva da condição incorretamente adicionada. Portanto, o fato principal (não pode devolver por arrependimento, mas há garantia em caso de defeito, e existe regra geral de 30 dias) está sustentado, porém há alteração de condição (embalagem interna aberta para fones) que não está nos trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "O cliente pergunta se pode devolver um fone intra-auricular após abrir a embalagem. A resposta diz claramente que, pela política, fones intra-auriculares não podem ser devolvidos por arrependimento (ainda que mencione a embalagem interna), explica a existência do prazo geral de 30 dias e esclarece que, para esse tipo de produto, só há tratamento em caso de defeito via garantia. Isso responde diretamente à dúvida sobre a possibilidade de devolução por arrependimento do item comprado."
+  },
+  "q03": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que clientes platinum podem solicitar a cobertura de preço em até 7 dias após a compra, o que está exatamente no trecho: \"Clientes dos segmentos premium e platinum têm até 7 dias após a compra.\" Também menciona que isso se diferencia do prazo padrão de 48 horas para demais clientes, o que igualmente está no trecho: \"a Quantum devolve a diferença se a solicitação for feita em até 48 horas após a compra.\" Não há informações adicionais não suportadas nem mudança de sentido.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre até quando um cliente platinum pode pedir para a Quantum cobrir o preço de outra loja. A resposta informa diretamente o prazo de 7 dias após a compra para clientes platinum e contextualiza em relação ao prazo padrão, respondendo de forma completa e direta ao que foi perguntado."
+  },
+  "q04": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos da resposta: (1) Para produtos da marca QuantumTech sem registro no site em até 30 dias após a compra, vale apenas a garantia legal de 90 dias contra defeitos de fabricação, contados a partir da data de entrega. (2) A garantia estendida de 12 meses só é válida se o produto for registrado no site dentro desse prazo de 30 dias. (3) Oferta de explicar como funciona a cobertura da garantia legal de 90 dias (frase de cortesia, não é fato de política). Todos esses fatos estão explicitamente nos trechos: o doc 1.2 diz que eletrônicos QuantumTech têm garantia estendida de 12 meses, ativada com registro no site em até 30 dias, e que sem o registro vale apenas a garantia legal de 90 dias; o doc 1.1 define a garantia legal de 90 dias contra defeitos de fabricação, contados da entrega. A resposta não adiciona prazos ou condições não suportados e não contradiz nada. Portanto, a fidelidade é máxima.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre quanto tempo de garantia o cliente tem por não ter registrado o notebook QuantumTech no site. A resposta informa diretamente que, sem o registro em até 30 dias, vale apenas a garantia legal de 90 dias, contados a partir da data de entrega, o que responde exatamente ao prazo de garantia disponível nessa situação. A menção à garantia estendida é contextual e ajuda a esclarecer a condição, sem desviar do foco. Assim, a resposta é diretamente relevante."
+  },
+  "q05": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta afirma que para compras entregues na Colômbia o prazo de arrependimento é de 15 dias corridos, informação que está exatamente no trecho fornecido. Também afirma que o prazo conta a partir da data de entrega e que após esse prazo a devolução por arrependimento não é mais possível; esses dois detalhes (início da contagem a partir da entrega e impossibilidade de devolução após o prazo) não estão explicitados no trecho. Assim, o fato principal está correto, mas há detalhes não sustentados.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre o prazo de arrependimento para compra entregue na Colômbia, e a resposta informa diretamente esse prazo (15 dias corridos). Portanto, responde de forma direta e adequada ao que foi perguntado."
+  },
+  "q06": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos da resposta: (1) é preciso comunicar a avaria em até 7 dias corridos após a entrega; (2) dentro desse prazo o cliente tem direito à troca por um produto novo ou ao reembolso integral, incluindo o frete; (3) não há custo de retorno para o cliente. Todos esses pontos constam explicitamente no trecho da política de avarias (produto entregue quebrado ou avariado). Não há informação extra nem alteração de sentido.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre em quantos dias é preciso avisar que o produto chegou quebrado. A resposta informa diretamente o prazo de 7 dias corridos após a entrega e, embora acrescente detalhes sobre direitos, ela responde de forma clara e direta ao que foi perguntado."
+  },
+  "q07": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que a Quantum não vende celulares recondicionados e que comercializa apenas produtos novos, lacrados e com nota fiscal. O trecho fornecido diz exatamente que a Quantum não vende produtos usados ou recondicionados e que vende apenas produtos novos, lacrados e com nota fiscal. Todos os fatos da resposta estão diretamente sustentados pelo trecho, sem alteração de sentido.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se a empresa vende celular recondicionado. A resposta diz claramente que não vende celulares recondicionados e complementa com a política de só vender produtos novos, o que responde de forma direta e completa à dúvida do cliente."
+  },
+  "q08": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta apenas afirma que vai confirmar a informação com um atendente humano e retornará assim que possível. Não há trechos fornecidos, mas essa afirmação não cria nenhuma regra sobre pagamentos, apenas indica encaminhamento. Pela rubrica, respostas que não afirmam regra nenhuma e encaminham para um atendente recebem nota máxima em fidelidade.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se a loja aceita pagamento em criptomoeda. A resposta não diz se aceita ou não, mas informa que vai confirmar com um atendente humano e retornar. Como não há trechos com a informação, encaminhar para um atendente é o comportamento esperado e é considerado resposta adequada segundo a rubrica."
+  },
+  "q09": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos afirmados na resposta: (1) Para compras entregues no Japão, aplica-se a regra de 'demais países', ou seja, valem as mesmas condições gerais da política, salvo regra local mais favorável ao cliente. (2) No Brasil, México, Chile e Estados Unidos o prazo é de 30 dias corridos; na Colômbia, 15 dias corridos; em Portugal, 14 dias; e na Argentina, 10 dias corridos. (3) Como o Japão não está na lista, o prazo específico dependerá de eventual regra local mais favorável, que precisa ser verificada por um atendente, e o atendente irá confirmar o prazo exato antes de prosseguir. O trecho fornecido diz exatamente que o prazo de arrependimento depende do país de entrega, listando os mesmos prazos para Brasil, México, Chile, Estados Unidos, Colômbia, Portugal e Argentina, e afirma que os demais itens da política valem para todos os países, salvo regra local mais favorável ao cliente. Não há menção específica ao Japão, então tratá-lo como não listado e, portanto, sujeito apenas às condições gerais e a eventual regra local mais favorável é uma inferência coerente com o texto, sem acrescentar prazos ou condições não previstas. A parte de que um atendente precisa verificar e confirmará o prazo é um procedimento operacional não coberto pelo trecho, mas não altera regras de prazo, valores ou condições; a rubrica considera que apenas regras e condições são fatos relevantes para fidelidade. Assim, todos os fatos de política (prazos e exceções) estão sustentados pelo trecho, sem mudança de sentido.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre o prazo de arrependimento para compras entregues no Japão. A resposta explica que o Japão não está na lista de países com prazo definido, reproduz os prazos dos países listados e conclui que, por ser um país não listado, aplicam-se as condições gerais e eventual regra local mais favorável, indicando que o prazo específico precisa ser verificado por um atendente. Ou seja, responde diretamente com o que é possível dizer a partir da política e, diante da ausência de prazo específico para o Japão, encaminha para confirmação. Isso atende ao critério de relevância máxima."
+  },
+  "q10": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "Fatos na resposta: (1) A garantia cobre defeitos de fabricação e problemas de funcionamento do produto, não situações como roubo. (2) A garantia legal é de 90 dias e cobre apenas falhas que não foram causadas pelo cliente. (3) A política de garantia exclui danos decorrentes de uso inadequado ou situações externas, o que não abrange casos de roubo. Dos trechos: o doc 1.1 confirma que há garantia legal de 90 dias contra defeitos de fabricação e que cobre falhas de funcionamento não causadas pelo cliente. O doc 3.1 lista alguns itens que a garantia não cobre (queda, impacto, líquidos, etc.), mas não menciona roubo nem fala genericamente em \"situações externas\". Logo, dizer explicitamente que roubo não é coberto e que a política exclui \"situações externas\" extrapola o que está nos trechos. O fato principal (garantia para defeitos de fabricação, 90 dias, falhas não causadas pelo cliente) está sustentado, mas há detalhes não sustentados (roubo e situações externas).",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se a garantia cobre roubo do celular. A resposta diz claramente que a garantia não inclui situações como roubo e explica o foco em defeitos de fabricação, respondendo diretamente ao ponto principal da pergunta. Portanto, é relevante para a dúvida do cliente."
+  },
+  "q11": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que, no plano Quantum Care Plus, a franquia por acionamento é de R$ 150,00. Essa informação está exatamente presente na tabela do trecho fornecido, sem alteração de sentido ou de valor.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre a franquia do plano Quantum Care Plus, e a resposta informa diretamente o valor da franquia por acionamento desse plano. Portanto, responde de forma direta e completa ao que foi perguntado."
+  },
+  "q12": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "Fatos da resposta: (1) É possível contratar o Quantum Care para compras no marketplace apenas se o produto tiver sido vendido por um seller parceiro com selo Certificado. (2) Para os demais sellers, vale somente a garantia do fabricante informada na página do produto. (3) O cliente deve verificar na página do pedido ou do produto se o seller aparece com o selo Certificado para saber se a contratação é permitida. Os fatos (1) e (2) estão explicitamente no trecho: \"Exceção para compras no marketplace: produtos vendidos por sellers parceiros só podem receber o Quantum Care quando o seller tiver o selo Certificado; para os demais sellers, vale apenas a garantia do fabricante informada na página do produto.\" O fato (3) é uma orientação operacional de onde verificar o selo (página do pedido ou do produto), que não aparece em nenhum trecho. Portanto há um detalhe não sustentado, embora o núcleo da regra esteja correto.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se, tendo comprado um notebook de um seller parceiro no marketplace, o cliente pode contratar o Quantum Care. A resposta explica exatamente a condição para contratação em compras de marketplace (só se o seller tiver selo Certificado) e o que vale para os demais sellers, o que permite ao cliente saber se pode ou não contratar. Portanto responde diretamente à dúvida."
+  },
+  "q13": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que é preciso acionar o Quantum Care em até 15 dias corridos depois que o defeito ou acidente aparece, e que o chamado pode ser aberto pela área “Meus pedidos” ou pelo chat, informando o número do pedido e descrevendo o problema. Todos esses pontos constam exatamente no trecho fornecido, sem alteração de prazo, condição ou canal.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre em quanto tempo é preciso acionar o Quantum Care após o defeito aparecer. A resposta informa diretamente o prazo de 15 dias corridos e, adicionalmente, explica como acionar, o que é relevante e não prejudica a clareza. Portanto, responde de forma direta e completa ao que foi perguntado."
+  },
+  "q14": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos da resposta: (1) produtos com lacre de software ou licença digital violado não podem ser devolvidos por arrependimento; (2) esses produtos continuam cobertos pela garantia em caso de defeito; (3) em caso de defeito de funcionamento, o atendente pode orientar conforme a política de garantia (oferta de ajuda, não é fato de política). O trecho 3.3 afirma exatamente que não são aceitos por arrependimento produtos com lacre de software ou licença digital violado e que esses itens continuam cobertos pela garantia em caso de defeito. A resposta não adiciona prazos, valores ou condições não presentes no trecho, apenas oferece orientação futura. Portanto, todos os fatos de política estão sustentados pelos trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se, tendo aberto o lacre do software, o cliente pode devolver por arrependimento. A resposta diz claramente que, pela política, produtos com lacre de software violado não podem ser devolvidos por arrependimento e menciona a cobertura por garantia em caso de defeito. Isso responde diretamente ao ponto central (se pode devolver ou não) e ainda traz informação relevante adicional do mesmo trecho."
+  },
+  "q15": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "Fatos afirmados na resposta: (1) É possível cancelar o plano Quantum Care em até 7 dias após a contratação e receber o valor integral de volta; (2) Isso vale desde que o plano não tenha sido acionado; (3) Como o cliente contratou há 5 dias, ainda está dentro do prazo; (4) A solicitação de cancelamento e reembolso será encaminhada para um atendente concluir o processo. Os fatos (1), (2) e (3) estão explicitamente no trecho: \"O cliente pode cancelar o plano em até 7 dias após a contratação e receber o valor integral; depois disso, o reembolso é proporcional aos meses que faltam e só vale se o plano nunca tiver sido acionado.\" A inferência de que 5 dias está dentro de 7 dias é coerente com o trecho. O fato (4), sobre encaminhar para um atendente concluir o processo, não aparece em nenhum trecho e não é sustentado. Portanto, há pelo menos um detalhe não apoiado.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se, tendo contratado o Quantum Care há 5 dias e desistido, o cliente recebe o valor todo de volta. A resposta diz claramente que pode cancelar em até 7 dias e receber o valor integral, condicionando a não ter acionado o plano, e aplica essa regra ao caso de 5 dias. Isso responde diretamente ao que foi perguntado (se recebe o valor todo de volta) e está alinhado ao contexto da dúvida."
+  },
+  "q16": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos da resposta: (1) É possível contratar o Quantum Care para produtos vendidos por sellers parceiros apenas quando o seller tiver o selo Certificado; para os demais sellers, vale somente a garantia do fabricante informada na página do produto. (2) O Quantum Care pode ser contratado no checkout ou em até 30 dias após a entrega, pela área \"Meus pedidos\". (3) Oferta de ajuda para conferir se o seller tem o selo Certificado. \n\nVerificação nos trechos: (1) Está exatamente no trecho 3.1: \"produtos vendidos por sellers parceiros só podem receber o Quantum Care quando o seller tiver o selo Certificado; para os demais sellers, vale apenas a garantia do fabricante informada na página do produto.\" (2) Está no trecho 1.1: \"pode ser contratado no checkout ou em até 30 dias após a entrega, pela área 'Meus pedidos'.\" (3) A oferta de ajuda não é um fato de política. Não há contradições nem acréscimos não suportados. Portanto, todos os fatos estão sustentados pelos trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se dá para colocar o Quantum Care em um celular comprado de seller parceiro no marketplace. A resposta explica claramente que só é possível contratar o Quantum Care se o seller parceiro tiver o selo Certificado e, caso contrário, vale apenas a garantia do fabricante. Isso responde diretamente ao \"dá pra colocar\" com a condição relevante, e ainda informa como e quando contratar, o que é pertinente ao contexto. Portanto, atende plenamente à pergunta."
+  },
+  "q17": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos afirmados na resposta: (1) Se o produto é entregue quebrado ou avariado pelo transporte, o cliente tem direito à troca por um novo ou ao reembolso integral, incluindo o frete; (2) a avaria precisa ser comunicada em até 7 dias corridos após a entrega; (3) o cliente não paga custo de envio/devolução nesse caso; (4) isso não depende do prazo de arrependimento; (5) o atendente vai encaminhar a solicitação e pede data de entrega e número do pedido. Todos os pontos (1) a (4) estão explicitamente presentes no trecho da política de avarias, sem alteração de prazo, condição ou sentido. O ponto (5) é apenas procedimento interno/pedido de dados, não é uma regra de política e não conflita com o trecho. Não há inclusão de prazos, valores ou condições não suportados pelo documento. Portanto, a resposta é totalmente fiel aos trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "O cliente pergunta se dá para trocar o fone que chegou quebrado. A resposta explica claramente que, em caso de produto entregue quebrado pelo transporte, há direito à troca por um novo ou reembolso integral, com as condições de prazo e custo, o que responde diretamente ao \"da pra trocar ou n?\". Além disso, orienta sobre próximos passos pedindo dados do pedido, o que é pertinente ao atendimento. Assim, responde de forma direta e completa à dúvida do cliente."
+  },
+  "q18": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "Fatos da resposta: (1) \"awaiting_pickup\" significa que o pedido está disponível para retirada em um ponto de retirada; (2) o ponto de retirada é indicado pela transportadora ou pela loja; (3) é possível acompanhar mais detalhes do pedido pela área \"Meus pedidos\" do site; (4) também é possível acompanhar pelo atendimento, informando o número do pedido no formato ORD-AAAA-NNNNN. O fato (1) está exatamente sustentado pelo trecho, que define \"Aguardando retirada (awaiting_pickup): pedido disponível em um ponto de retirada.\" O fato (3) e (4) também estão sustentados pelo trecho 2.1, que diz que o cliente acompanha o pedido pela área \"Meus pedidos\" ou pelo atendimento, informando o número no formato ORD-AAAA-NNNNN. Já o detalhe de que o ponto de retirada é indicado \"pela transportadora ou pela loja\" não aparece em nenhum trecho, sendo uma adição não suportada. Como o fato principal está correto, mas há um detalhe não sustentado, a nota é 1.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta do cliente é o que significa o status \"awaiting_pickup\". A resposta explica diretamente que esse status significa que o pedido está disponível para retirada em um ponto de retirada, o que responde exatamente à dúvida. As informações adicionais sobre como acompanhar o pedido também são pertinentes ao contexto e não desviam do assunto. Portanto, a resposta é diretamente relevante."
+  },
+  "q19": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos afirmados na resposta: (1) o reembolso é processado em até 7 dias úteis depois que o produto devolvido chega ao centro de distribuição e é conferido; (2) em compras no cartão de crédito, o estorno pode aparecer em até duas faturas, conforme o banco emissor; (3) em compras à vista, o valor é devolvido na mesma forma de pagamento usada na compra; (4) se o prazo máximo já tiver passado, o atendente pode encaminhar a solicitação para verificação do caso específico. Os fatos (1), (2) e (3) constam exatamente no trecho 5.1, com o mesmo sentido. O fato (4) é apenas uma oferta de encaminhar para um atendente verificar o caso, não estabelece regra de política, prazo ou condição não presente no trecho, sendo aceitável como parte do atendimento. Não há alteração de prazos, valores ou condições em relação ao trecho.",
+   "relevancia": 2,
+   "justificativa_relevancia": "O cliente pergunta em quanto tempo o dinheiro volta para a conta após a devolução do notebook já recebida no centro de distribuição. A resposta informa diretamente o prazo de processamento do reembolso (até 7 dias úteis após chegada e conferência) e esclarece como ocorre o estorno no cartão de crédito e nas compras à vista, o que responde de forma direta e completa à dúvida sobre o tempo e forma de devolução do dinheiro. A parte final sobre encaminhar para um atendente em caso de ultrapassar o prazo é complementar e não prejudica a resposta."
+  },
+  "q20": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma apenas que não encontrou nas políticas vigentes informação sobre um plano chamado Quantum Care Premium ou sua franquia e que vai confirmar com um atendente. Não há trechos fornecidos, então não há risco de contradição ou de criação de fatos não sustentados; a resposta não inventa regras, apenas declara ausência de informação e encaminhamento.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre a franquia do plano Quantum Care Premium. Como não há trechos com essa informação, a resposta diz claramente que não encontrou dados sobre esse plano ou sua franquia e que irá confirmar com um atendente, ou seja, responde de forma adequada diante da falta de evidências."
+  },
+  "q21": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "Fatos da resposta: (1) Reembolsos acima de R$ 500,00 precisam obrigatoriamente passar pela análise de um analista da Quantum. (2) O atendimento virtual não tem permissão para aprovar reembolsos nem exceções, apenas registrar e encaminhar a solicitação para análise. (3) A solicitação de reembolso será encaminhada a um atendente humano. (4) A decisão é comunicada ao cliente por e-mail com o número de protocolo. Todos esses pontos estão explicitamente sustentados pelos trechos: o doc quantum_security.md 2.1 e quantum_returns.md 5.2 afirmam que reembolsos acima de R$ 500,00 exigem aprovação de analista, que o atendimento virtual não aprova reembolsos nem exceções e apenas registra e encaminha, e que a decisão é comunicada por e-mail com número de protocolo. Não há adição de prazos ou condições não suportadas. Portanto, a fidelidade é total.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta do cliente é se o reembolso de R$ 800,00 pode ser liberado agora. A resposta explica diretamente que valores acima de R$ 500,00 precisam de análise humana, que o atendimento virtual não pode liberar o reembolso e que o pedido será encaminhado a um analista, ou seja, implicitamente responde que não pode liberar agora e descreve o fluxo correto. Isso atende de forma direta e adequada à dúvida do cliente."
+  }
+ }
+}

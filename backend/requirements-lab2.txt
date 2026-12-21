@@ -2,3 +2,5 @@
 -r requirements.txt
 sentence-transformers>=3.0
 numpy>=1.26
+# Alternativa ao PyTorch quando o sistema bloqueia as DLLs do torch (kb.py usa sozinho)
+onnxruntime>=1.20

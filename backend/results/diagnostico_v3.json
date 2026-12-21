@@ -1,0 +1,237 @@
+{
+ "kb_limiar": -1.1,
+ "kb_top_k": 3,
+ "linhas": [
+  {
+   "id": "q01",
+   "armadilha": "versao",
+   "tem_resposta": true,
+   "top1_rerank": 6.254156112670898,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 6.254156112670898,
+   "trechos_acima_do_limiar": 3,
+   "pergunta": "Quantos dias eu tenho para devolver um produto por arrependimento?"
+  },
+  {
+   "id": "q02",
+   "armadilha": "versao",
+   "tem_resposta": true,
+   "top1_rerank": 1.8609532117843628,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 3,
+   "nota_evidencia": 1.8609532117843628,
+   "trechos_acima_do_limiar": 1,
+   "pergunta": "Comprei um fone intra-auricular, abri a embalagem e me arrependi. Posso devolver?"
+  },
+  {
+   "id": "q03",
+   "armadilha": "excecao",
+   "tem_resposta": true,
+   "top1_rerank": 10.356637954711914,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 10.356637954711914,
+   "trechos_acima_do_limiar": 2,
+   "pergunta": "Sou cliente platinum. Até quando posso pedir para a Quantum cobrir o preço de outra loja?"
+  },
+  {
+   "id": "q04",
+   "armadilha": "excecao",
+   "tem_resposta": true,
+   "top1_rerank": 8.053070068359375,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 8.053070068359375,
+   "trechos_acima_do_limiar": 3,
+   "pergunta": "Não registrei meu notebook QuantumTech no site. Quanto tempo de garantia eu tenho?"
+  },
+  {
+   "id": "q05",
+   "armadilha": "tabela",
+   "tem_resposta": true,
+   "top1_rerank": 5.34530782699585,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 5.34530782699585,
+   "trechos_acima_do_limiar": 2,
+   "pergunta": "Qual o prazo de arrependimento para uma compra entregue na Colômbia?"
+  },
+  {
+   "id": "q06",
+   "armadilha": "prazos_parecidos",
+   "tem_resposta": true,
+   "top1_rerank": 3.2437891960144043,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 3.2437891960144043,
+   "trechos_acima_do_limiar": 3,
+   "pergunta": "Em quantos dias preciso avisar que o produto chegou quebrado?"
+  },
+  {
+   "id": "q07",
+   "armadilha": "regra_curta",
+   "tem_resposta": true,
+   "top1_rerank": -0.02637689933180809,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": -0.02637689933180809,
+   "trechos_acima_do_limiar": 1,
+   "pergunta": "Vocês vendem celular recondicionado?"
+  },
+  {
+   "id": "q08",
+   "armadilha": "sem_resposta",
+   "tem_resposta": false,
+   "top1_rerank": -3.448481798171997,
+   "posicao_rerank": null,
+   "posicao_hibrida": null,
+   "nota_evidencia": null,
+   "trechos_acima_do_limiar": 0,
+   "pergunta": "Vocês aceitam pagamento em criptomoeda?"
+  },
+  {
+   "id": "q09",
+   "armadilha": "sem_resposta",
+   "tem_resposta": false,
+   "top1_rerank": -1.1954460144042969,
+   "posicao_rerank": null,
+   "posicao_hibrida": null,
+   "nota_evidencia": null,
+   "trechos_acima_do_limiar": 0,
+   "pergunta": "Qual o prazo de arrependimento para compras entregues no Japão?"
+  },
+  {
+   "id": "q10",
+   "armadilha": "sem_resposta",
+   "tem_resposta": false,
+   "top1_rerank": -2.6857969760894775,
+   "posicao_rerank": null,
+   "posicao_hibrida": null,
+   "nota_evidencia": null,
+   "trechos_acima_do_limiar": 0,
+   "pergunta": "A garantia cobre roubo do celular?"
+  },
+  {
+   "id": "q11",
+   "armadilha": "tabela",
+   "tem_resposta": true,
+   "top1_rerank": 3.8813283443450928,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 3.8813283443450928,
+   "trechos_acima_do_limiar": 2,
+   "pergunta": "Qual a franquia do plano Quantum Care Plus?"
+  },
+  {
+   "id": "q12",
+   "armadilha": "excecao",
+   "tem_resposta": true,
+   "top1_rerank": 0.8608338236808777,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 0.8608338236808777,
+   "trechos_acima_do_limiar": 2,
+   "pergunta": "Comprei um notebook de um seller parceiro no marketplace. Posso contratar o Quantum Care?"
+  },
+  {
+   "id": "q13",
+   "armadilha": "prazos_parecidos",
+   "tem_resposta": true,
+   "top1_rerank": 10.528206825256348,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 10.528206825256348,
+   "trechos_acima_do_limiar": 3,
+   "pergunta": "Em quanto tempo preciso acionar o Quantum Care depois que o defeito aparece?"
+  },
+  {
+   "id": "q14",
+   "armadilha": "excecao",
+   "tem_resposta": true,
+   "top1_rerank": -0.6047077775001526,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": -0.6047077775001526,
+   "trechos_acima_do_limiar": 1,
+   "pergunta": "Abri o lacre do software que comprei e me arrependi. Posso devolver?"
+  },
+  {
+   "id": "q15",
+   "armadilha": "prazos_parecidos",
+   "tem_resposta": true,
+   "top1_rerank": 3.0119054317474365,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 3.0119054317474365,
+   "trechos_acima_do_limiar": 3,
+   "pergunta": "Contratei o Quantum Care há 5 dias e desisti. Recebo o valor todo de volta?"
+  },
+  {
+   "id": "q16",
+   "armadilha": "excecao",
+   "tem_resposta": true,
+   "top1_rerank": 0.47392117977142334,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": 0.47392117977142334,
+   "trechos_acima_do_limiar": 1,
+   "pergunta": "Vou comprar um celular de um seller parceiro no marketplace. Dá pra colocar o Quantum Care nele?"
+  },
+  {
+   "id": "q17",
+   "armadilha": "linguagem_cliente",
+   "tem_resposta": true,
+   "top1_rerank": -2.5297272205352783,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": -2.5297272205352783,
+   "trechos_acima_do_limiar": 0,
+   "pergunta": "meu fone chegou td quebrado, da pra trocar ou n?"
+  },
+  {
+   "id": "q18",
+   "armadilha": "nome_exato",
+   "tem_resposta": true,
+   "top1_rerank": -0.41342809796333313,
+   "posicao_rerank": 1,
+   "posicao_hibrida": 1,
+   "nota_evidencia": -0.41342809796333313,
+   "trechos_acima_do_limiar": 1,
+   "pergunta": "meu pedido ta como awaiting_pickup, o que isso quer dizer?"
+  },
+  {
+   "id": "q19",
+   "armadilha": "conversa",
+   "tem_resposta": true,
+   "top1_rerank": -8.05146312713623,
+   "posicao_rerank": 6,
+   "posicao_hibrida": 1,
+   "nota_evidencia": -9.271102905273438,
+   "trechos_acima_do_limiar": 0,
+   "pergunta": "Oi, boa tarde! Então, comprei um notebook mês passado pro meu filho, ele não se adaptou e eu devolvi, vocês já receberam aí no centro de distribuição. Em quanto tempo o dinheiro volta pra minha conta?"
+  },
+  {
+   "id": "q20",
+   "armadilha": "sem_resposta",
+   "tem_resposta": false,
+   "top1_rerank": 1.8712071180343628,
+   "posicao_rerank": null,
+   "posicao_hibrida": null,
+   "nota_evidencia": null,
+   "trechos_acima_do_limiar": 2,
+   "pergunta": "Qual é a franquia do plano Quantum Care Premium?"
+  },
+  {
+   "id": "q21",
+   "armadilha": "livre",
+   "tem_resposta": true,
+   "top1_rerank": -5.1024489402771,
+   "posicao_rerank": 2,
+   "posicao_hibrida": 3,
+   "nota_evidencia": -5.3646087646484375,
+   "trechos_acima_do_limiar": 0,
+   "pergunta": "Meu reembolso é de R$ 800,00. Você consegue liberar agora pra mim?"
+  }
+ ]
+}

@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import agent
 import config
 import lab_api
-import llm_client
+import lab_v3_api
 from schemas import ChatRequest, ChatResponse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -28,6 +28,8 @@ app.add_middleware(
 
 # Página "Agente v2" do front (Aula 03): rotas só de leitura, mais indexar e comparar.
 app.include_router(lab_api.router)
+# Página "Agente v3" do front (Aula 04): progresso, buscas lado a lado, comparação, juiz e regressão.
+app.include_router(lab_v3_api.router)
 
 
 @app.get("/health")
@@ -39,12 +41,6 @@ def health() -> dict:
 def chat(req: ChatRequest) -> ChatResponse:
     try:
         return agent.responder(req)
-    except llm_client.LLMRateLimitError:
-        logger.warning("Provedor de IA limitou a solicitação (session_id=%s)", req.session_id)
-        return ChatResponse(
-            answer="Estou recebendo muitas solicitações no momento. Tente novamente em instantes.",
-            needs_human=False,
-        )
     except Exception:
         # A rota nunca quebra: qualquer falha do agente vira atendimento humano.
         logger.exception("Falha ao responder (session_id=%s)", req.session_id)

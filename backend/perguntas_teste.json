@@ -4,13 +4,49 @@
     "doc_esperado": "quantum_returns.md",
     "secao_esperada": "3.1"
   },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" },
-  { "pergunta": "", "doc_esperado": "", "secao_esperada": "" }
+  {
+    "pergunta": "O fone veio quebrado, dá pra trocar?",
+    "doc_esperado": "quantum_damage.md",
+    "secao_esperada": "2.1"
+  },
+  {
+    "pergunta": "Meu fone está com chiado e comprei faz duas semanas. O que eu faço?",
+    "doc_esperado": "quantum_warranty.md",
+    "secao_esperada": "2.1"
+  },
+  {
+    "pergunta": "Em quanto tempo o dinheiro volta depois que eu devolvo o produto?",
+    "doc_esperado": "quantum_returns.md",
+    "secao_esperada": "5.1"
+  },
+  {
+    "pergunta": "A partir de que valor o frete é de graça?",
+    "doc_esperado": "quantum_shipping.md",
+    "secao_esperada": "1.3"
+  },
+  {
+    "pergunta": "Dá para cancelar a compra antes de enviarem?",
+    "doc_esperado": "quantum_faq.md",
+    "secao_esperada": "1.1"
+  },
+  {
+    "pergunta": "Me pediram o código do SMS dizendo que eram da loja. Isso é normal?",
+    "doc_esperado": "quantum_security.md",
+    "secao_esperada": "1.1"
+  },
+  {
+    "pergunta": "A transportadora perdeu meu pacote. E agora?",
+    "doc_esperado": "quantum_damage.md",
+    "secao_esperada": "3.1"
+  },
+  {
+    "pergunta": "Quanto tempo de garantia tem um produto QuantumTech?",
+    "doc_esperado": "quantum_warranty.md",
+    "secao_esperada": "1.2"
+  },
+  {
+    "pergunta": "Posso mudar o endereço depois que o pedido saiu para entrega?",
+    "doc_esperado": "quantum_shipping.md",
+    "secao_esperada": "3.2"
+  }
 ]

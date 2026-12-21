@@ -49,9 +49,26 @@ CAMPOS_INDICE = ("status", "doc", "categoria")
 @lru_cache(maxsize=1)
 def modelo():
     """O mesmo modelo de embeddings do v1 (config.EMBEDDING_MODEL), carregado uma vez por processo."""
-    from sentence_transformers import SentenceTransformer
+    try:
+        from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(config.EMBEDDING_MODEL)
+        return SentenceTransformer(config.EMBEDDING_MODEL)
+    except (ImportError, OSError) as erro:
+        # PyTorch ausente ou bloqueado pelo sistema (ex.: Smart App Control no Windows):
+        # o mesmo modelo roda pelo ONNX Runtime, com a mesma interface encode().
+        print(f"PyTorch indisponível ({type(erro).__name__}). Usando o ONNX Runtime para os embeddings.")
+        return _ModeloOnnx()
+
+
+class _ModeloOnnx:
+    """Substituto do SentenceTransformer: encode() com o ONNX Runtime (kb._embutir_onnx, da Aula 02)."""
+
+    def encode(self, textos, normalize_embeddings: bool = True, **_):
+        import kb
+
+        if isinstance(textos, str):
+            return kb._embutir_onnx([textos])[0]
+        return kb._embutir_onnx(list(textos))
 
 
 @lru_cache(maxsize=1)
@@ -75,18 +92,15 @@ def criar_colecao(colecao: str = config.QDRANT_COLECAO, recriar: bool = False) -
         return
     # No modo local o índice de payload não acelera nada e avisa com um UserWarning (silenciado aqui).
     # O código é o mesmo de um servidor Qdrant, onde o índice é o que torna o filtro rápido.
-    
-    cl.create_collection(
-        collection_name=colecao,
-        vectors_config=models.VectorParams(size=DIMENSAO, distance=models.Distance.COSINE),
-    )
-    # um índice KEYWORD por campo que o filtro vai usar
-    for campo in CAMPOS_INDICE:
-        cl.create_payload_index(
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        cl.create_collection(
             collection_name=colecao,
-            field_name=campo,
-            field_schema=models.PayloadSchemaType.KEYWORD,
+            vectors_config=models.VectorParams(size=DIMENSAO, distance=models.Distance.COSINE),
         )
+        # Índice de payload nos campos que os filtros usam (status, doc, categoria).
+        for campo in CAMPOS_INDICE:
+            cl.create_payload_index(colecao, field_name=campo, field_schema=models.PayloadSchemaType.KEYWORD)
 
 
 def contar(colecao: str = config.QDRANT_COLECAO) -> int:
@@ -104,24 +118,23 @@ def indexar(chunks: list[dict], colecao: str = config.QDRANT_COLECAO) -> int:
     if not chunks:
         raise ValueError("Nenhum chunk para indexar. Rode antes: python baixar_kb.py")
 
-    
-    textos = [f'passage: {c["texto"]}' for c in chunks]
-    vetores = modelo().encode(textos, normalize_embeddings=True)
+    vetores = modelo().encode([f"passage: {c['texto']}" for c in chunks], normalize_embeddings=True)
 
     pontos = []
     for c, vetor in zip(chunks, vetores):
         payload = {campo: c.get(campo) for campo in CAMPOS_PAYLOAD}
         payload["modelo_embedding"] = config.EMBEDDING_MODEL
-        if "texto_pai" in c:
+        if "texto_pai" in c:  # só a estratégia parent_child traz
             payload["texto_pai"] = c["texto_pai"]
-        # doc|versao|secao|estrategia|posicao
-        chave = f'{c["doc"]}|{c["versao"]}|{c["secao"]}|{c["estrategia"]}|{c["posicao"]}'
-        id_ = str(uuid.uuid5(NAMESPACE, chave))
-        pontos.append(models.PointStruct(id=id_, vector=vetor.tolist(), payload=payload))
-
+        # ID estável: o mesmo chunk gera sempre o mesmo ID, e o upsert sobrescreve em vez de duplicar.
+        chave = f"{c['doc']}|{c['versao']}|{c['secao']}|{c['estrategia']}|{c['posicao']}"
+        pontos.append(models.PointStruct(
+            id=str(uuid.uuid5(NAMESPACE, chave)),
+            vector=[float(x) for x in vetor],
+            payload=payload,
+        ))
     cliente().upsert(collection_name=colecao, points=pontos)
     return len(pontos)
-
 
 
 def buscar(
@@ -142,33 +155,18 @@ def buscar(
     from qdrant_client import models
 
     k = k or config.KB_TOP_K
-    # TODO [Aula 03 · Lab 1 · Parte 2] Busque no Qdrant:
-    #   1. q = modelo().encode(...) da pergunta com o prefixo "query: " e normalize_embeddings=True;
-    #   2. filtro: se filtro_vigente, models.Filter(must=[models.FieldCondition(key="status",
-    #      match=models.MatchValue(value="vigente"))]); se não, None;
-    #   3. resposta = cliente().query_points(collection_name=colecao, query=q.tolist(),
-    #      query_filter=filtro, limit=k, with_payload=True). O filtro vai DENTRO da busca;
-    #   4. _conferir_modelo(resposta.points, colecao) e devolva [{**p.payload, "score": float(p.score)} ...].
-    # Teste: python kb_qdrant.py buscar "<pergunta da armadilha de versão>" com e sem --sem-filtro.
-    # a pergunta com o prefixo "query: "
     q = modelo().encode(f"query: {pergunta}", normalize_embeddings=True)
-
-    filtro = None
-    if filtro_vigente:
-        condicao = models.FieldCondition(
-            key="status", match=models.MatchValue(value="vigente")
-        )
-        filtro = models.Filter(must=[condicao])
-
+    # O filtro vai DENTRO da busca: o Qdrant só percorre pontos vigentes e devolve k deles.
+    filtro = (
+        models.Filter(must=[models.FieldCondition(key="status", match=models.MatchValue(value="vigente"))])
+        if filtro_vigente else None
+    )
     resposta = cliente().query_points(
-        collection_name=colecao,
-        query=q.tolist(),
-        query_filter=filtro,
-        limit=k,
-        with_payload=True,
+        collection_name=colecao, query=[float(x) for x in q], query_filter=filtro, limit=k, with_payload=True,
     )
     _conferir_modelo(resposta.points, colecao)
     return [{**p.payload, "score": float(p.score)} for p in resposta.points]
+
 
 def _conferir_modelo(pontos: list, colecao: str) -> None:
     """A coleção precisa ter sido indexada com o mesmo modelo de embeddings da busca."""
