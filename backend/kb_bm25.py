@@ -56,19 +56,7 @@ def _sem_acento(texto: str) -> str:
 
 
 def tokenizar(texto: str) -> list[str]:
-    """Quebra o texto nos termos que o BM25 compara. A pergunta e os chunks passam pela MESMA função.
-
-        tokenizar("Meu pedido ORD-2026-10005 não chegou")
-        -> ["meu", "pedido", "ord-2026-10005", "nao", "chegou"]
-
-    Regras:
-      - minúsculas e sem acento ("não" e "nao" viram o mesmo termo; o cliente nem sempre acentua);
-      - códigos com hífen ficam inteiros ("ord-2026-10005", "intra-auriculares"): cortar em
-        "ord", "2026" e "10005" faria o código casar com qualquer trecho que cite o ano 2026;
-      - pontuação, "|" das tabelas e "›" do caminho de títulos não viram termo.
-    """
-    # O "_" fica dentro do termo: "awaiting_pickup" é um status da API e precisa casar inteiro,
-    # do mesmo jeito que o código "ord-2026-10005".
+    # letras e dígitos, com hífen no meio: ord-2026-10005, intra-auriculares
     return re.findall(r"[a-z0-9_]+(?:-[a-z0-9_]+)*", _sem_acento(texto.lower()))
 
 
@@ -81,24 +69,13 @@ def indice():
 
 
 def buscar(pergunta: str, k: int = K_PADRAO) -> list[dict]:
-    """Os k chunks com maior score BM25, do maior para o menor.
-
-    Cada item é o chunk acrescido de "score" (o score BM25, que NÃO vai de 0 a 1: depende do tamanho da
-    base e da pergunta; só a ordem importa na fusão) e de "origem": "bm25".
-
-    Trechos com score <= 0 ficam de fora: não têm nenhum termo da pergunta (score 0) ou só têm termos
-    que aparecem em mais da metade da base, que o BM25Okapi pune com IDF negativo. Sem esse corte,
-    uma pergunta sem nenhum termo em comum ainda devolveria k trechos "encontrados".
-    """
+    
     scores = indice().get_scores(tokenizar(pergunta))
-    # Score <= 0: nenhum termo da pergunta no trecho, ou só termos comuns demais. Não é "encontrado".
+    # só quem tem score > 0, do maior para o menor, os k primeiros
     com_termo = [i for i, s in enumerate(scores) if s > 0]
     melhores = sorted(com_termo, key=lambda i: scores[i], reverse=True)[:k]
     todos = chunks()
     return [{**todos[i], "score": float(scores[i]), "origem": "bm25"} for i in melhores]
-
-
-# ---------------------------------------------------------------- verificação (Lab 1 · Parte 1)
 
 
 def verificar() -> list[tuple[bool, str]]:

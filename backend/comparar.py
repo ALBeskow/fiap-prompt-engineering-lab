@@ -253,15 +253,6 @@ ESTRATEGIAS_V3 = ("v2", "bm25", "hibrido", "hibrido_rerank")
 
 
 def buscadores_v3() -> dict[str, Callable[[str], list[dict]]]:
-    """Uma função de busca por estratégia: recebe a pergunta e devolve a lista ordenada (a melhor
-    primeiro), com pelo menos K_MRR itens quando a busca tiver tantos. O v2 já está pronto, de exemplo.
-
-        v2              o agente da Aula 03: Qdrant, só vigentes
-        bm25            só palavras (kb_bm25, Lab 1 · Parte 1)
-        hibrido         BM25 + Qdrant fundidos pelo RRF (kb_hibrido, Lab 1 · Parte 2)
-        hibrido_rerank  a híbrida com KB_CANDIDATOS candidatos, reordenada pelo reranker (Lab 1 · Parte 3):
-                        é exatamente o que o agente faz com KB_BACKEND=hibrido, antes do corte em KB_TOP_K
-    """
     import kb_bm25
     import kb_hibrido
     import reranker

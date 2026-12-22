@@ -48,15 +48,7 @@ def modelo():
 
 
 def reordenar(pergunta: str, candidatos: list[dict]) -> list[dict]:
-    """Reordena os candidatos pelo cross-encoder, do maior para o menor score do reranker.
-
-    Devolve NOVOS dicionários (não altera os recebidos), cada um com:
-        "score":        o score do reranker: é o campo que o LIMIAR do agent.py compara;
-        "score_rerank": o mesmo valor, guardado com nome explícito;
-        "score_busca":  o "score" que o candidato tinha antes (o score_rrf da busca híbrida).
-
-    Lista vazia devolve lista vazia, sem carregar o modelo.
-    """
+    
     if not candidatos:
         return []
     pares = [(pergunta, c["texto"]) for c in candidatos]
